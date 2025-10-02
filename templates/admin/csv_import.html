@@ -1,0 +1,45 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block content %}
+<div id="content-main">
+    <h1>{% trans "Import Questions from CSV" %}</h1>
+    
+    <div class="module" style="margin-bottom: 20px;">
+        <h2>{% trans "CSV Format" %}</h2>
+        <p>{% trans "Your CSV should have the following columns:" %}</p>
+        <ul>
+            <li><strong>QuestionDescription</strong> - {% trans "The question text (required)" %}</li>
+            <li><strong>Hint</strong> - {% trans "Hint for the question (optional)" %}</li>
+            <li><strong>IsActive</strong> - {% trans "true/false (required)" %}</li>
+            <li><strong>Choice1Description</strong> to <strong>Choice5Description</strong> - {% trans "Choice texts (optional)" %}</li>
+        </ul>
+        
+        <p>
+            <a href="?download_template=1" class="button">{% trans "Download CSV Template" %}</a>
+        </p>
+    </div>
+
+    <div class="module">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <fieldset class="module aligned">
+                <div class="form-row">
+                    {{ form.csv_file.label_tag }}
+                    {{ form.csv_file }}
+                    {% if form.csv_file.errors %}
+                        <div class="error">{{ form.csv_file.errors }}</div>
+                    {% endif %}
+                    <div class="help">{{ form.csv_file.help_text }}</div>
+                </div>
+            </fieldset>
+            
+            <div class="submit-row">
+                <input type="submit" value="{% trans 'Import CSV' %}" class="default">
+                <a href=".." class="button">{% trans "Cancel" %}</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
